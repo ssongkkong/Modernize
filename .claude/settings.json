@@ -1,0 +1,106 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/notes/**)",
+      "Edit(/.venv/**)",
+
+      "Bash(git commit)",
+      "Bash(git commit *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git reset)",
+      "Bash(git reset *)",
+      "Bash(git checkout)",
+      "Bash(git checkout *)",
+      "Bash(git restore)",
+      "Bash(git restore *)",
+      "Bash(git branch)",
+      "Bash(git branch *)",
+      "Bash(git switch *)",
+      "Bash(git clean *)",
+      "Bash(git stash)",
+      "Bash(git stash *)",
+      "Bash(git rebase *)",
+      "Bash(git merge *)",
+
+      "Read(/bakerydemodb)",
+      "Edit(/bakerydemodb)",
+      "Read(/bakerydemo/media/**)",
+      "Edit(/bakerydemo/media/**)"
+    ],
+    "ask": [
+      "Edit(/bakerydemo/settings/**)",
+      "Edit(/bakerydemo/*/migrations/**)",
+      "Edit(/bakerydemo/base/fixtures/**)",
+
+      "Edit(/requirements/**)",
+      "Edit(/requirements.txt)",
+      "Edit(/runtime.txt)",
+      "Edit(/Dockerfile)",
+      "Edit(/Procfile)",
+      "Edit(/.travis.yml)",
+      "Edit(/docker-compose.yml)",
+      "Edit(/app.json)",
+      "Edit(/Vagrantfile)",
+      "Edit(/vagrant/**)",
+      "Edit(/.gitpod.yml)",
+      "Edit(/.gitpod.dockerfile)",
+
+      "Edit(/CLAUDE.md)",
+      "Edit(/harness/**)",
+      "Edit(/.claude/skills/**)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+
+      "Bash(cp *bakerydemodb*)",
+      "Bash(mv *bakerydemodb*)",
+      "Bash(rm *bakerydemodb*)",
+      "Bash(sqlite3 *bakerydemodb*)",
+      "Bash(cp *bakerydemo/media*)",
+      "Bash(mv *bakerydemo/media*)",
+      "Bash(rm *bakerydemo/media*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": [
+        ".venv",
+        ".git",
+        "notes",
+        "CLAUDE.md",
+        "harness",
+        ".claude/skills",
+        ".claude/hooks"
+      ],
+      "denyRead": [
+        "bakerydemodb",
+        "bakerydemo/media"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "pypi.org",
+        "files.pythonhosted.org"
+      ]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.py\"",
+            "timeout": 10,
+            "statusMessage": "명령 검사 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
